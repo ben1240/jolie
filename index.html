@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Surprise pour jolie</title>
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #3d08ff 0%, #ff99e0 100%);
+            height: 100vh;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.39);
+            backdrop-filter: blur(12px);
+            padding: 2.5rem;
+            border-radius: 25px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            text-align: center;
+            width: 85%;
+            max-width: 400px;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        h2 { color: #ffffff; text-shadow: 1px 1px 5px rgba(0,0,0,0.1); }
+        p { color: white; }
+
+        input {
+            padding: 12px 20px;
+            border-radius: 15px;
+            border: none;
+            width: 80%;
+            margin-bottom: 20px;
+            text-align: center;
+            outline: none;
+            font-size: 1rem;
+            background: rgba(255, 255, 255, 0.9);
+        }
+
+        button {
+            padding: 12px 30px;
+            border-radius: 15px;
+            border: none;
+            background: #ffffff;
+            color: #de08ff; 
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        button:hover{
+            background-color: #de08ff;
+            color: #ffffff;
+            font-size: large;
+            font-weight: 200;
+        }
+
+        button:active { transform: scale(0.95); }
+
+        #resultat {
+            margin-top: 20px;
+            color: rgb(255, 255, 255);
+            text-align: left;
+            padding: 0 5px;
+        }
+
+        .word-pop {
+            display: block;
+            margin: 10px 0;
+            font-size: 1.1rem;
+            animation: fadeIn 1.2s ease-out forwards;
+            opacity: 0;
+        }
+
+        /* Le conteneur reste masqué au début */
+        #videoZone {
+            display: none;
+            margin-top: 20px;
+            justify-content: center;
+            animation: fadeIn 1.5s ease-out forwards;
+        }
+
+        .my-video {
+            width: 100%;
+            max-width: 320px;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+            background-color: black;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .final-touch {
+            margin-top: 25px;
+            font-size: 0.85rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.3);
+            padding-top: 15px;
+            font-style: italic;
+            opacity: 0;
+            animation: fadeIn 1.5s ease-out forwards;
+            animation-delay: 1s; 
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card" id="mainCard">
+        <h2 id="titre">Alors t'es venue pour connaître l'appli en personne ? Bonne chance !</h2>
+        <p id="instruction">Yoo la go, peux-tu écrire ton nom ? :</p>
+        
+        <div id="ui-input">
+            <input type="text" id="nomInput" placeholder="Ton nom...">
+            <br>
+            <button onclick="verifierNom()">Confirmer</button>
+        </div>
+
+        <div id="resultat"></div>
+
+        <div id="videoZone">
+            <video id="maVideoElt" class="my-video" controls preload="auto">
+                <source src="surprise.mp4" type="video/mp4">
+                Votre navigateur ne supporte pas la lecture de cette vidéo.
+            </video>
+        </div>
+    </div>
+
+    <script>
+        function verifierNom() {
+            const nom = document.getElementById('nomInput').value.trim().toLowerCase();
+            const zoneResultat = document.getElementById('resultat');
+            const titre = document.getElementById('titre');
+            const inputArea = document.getElementById('ui-input');
+            const instruction = document.getElementById('instruction');
+            const videoElt = document.getElementById('maVideoElt');
+            
+            if (nom === "jolie") {
+                inputArea.style.display = "none";
+                instruction.style.display = "none";
+                titre.innerHTML = "Yooo Jolie ! Patiente un peu... ✨";
+                
+                // ASTUCE : On lance la vidéo en arrière-plan IMMÉDIATEMENT au clic du bouton.
+                // Comme elle est dans "#videoZone" qui est en "display: none", elle tourne mais reste invisible.
+                videoElt.play().catch(error => {
+                    console.log("Le navigateur bloque encore, mais le clic devrait valider l'action :", error);
+                });
+
+  
+                
+                let i = 0;
+                const interval = setInterval(() => {
+                    if (i < qualifs.length) {
+                        zoneResultat.innerHTML += `<span class='word-pop'>${qualifs[i]}</span>`;
+                        i++;
+                        document.getElementById('mainCard').scrollTop = document.getElementById('mainCard').scrollHeight;
+                    } else {
+                        clearInterval(interval);
+                        
+                        // Message final
+                        zoneResultat.innerHTML += `<div class='final-touch'>Bon, Ce n'est qu'un code j'ai fait, mais le cœur y est ! </div>`;
+                        
+                        // Révélation de la vidéo : on la met en flex, elle apparaît d'un coup avec le son !
+                        const boxVideo = document.getElementById('videoZone');
+                        boxVideo.style.display = "flex";
+
+                        // Ajustement du scroll pour l'apparition de la vidéo
+                        setTimeout(() => {
+                            document.getElementById('mainCard').scrollTop = document.getElementById('mainCard').scrollHeight;
+                        }, 100);
+                    }
+                }, 2000);
+                              const qualifs = [
+                    "• Salut la jolie ! ✨",
+                ];
+            } 
+            else {
+                zoneResultat.innerHTML = "<p style='color: #fff;'>Désolé, c'est réservé à quelqu'un d'autre 🔒</p>";
+                setTimeout(() => { zoneResultat.innerHTML = ""; }, 3000);
+            }
+        }
+    </script>
+</body>
+</html>
